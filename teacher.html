@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Portal · Growcus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/teacher.css">
+</head>
+<body class="portal-body theme-teacher">
+
+<div class="portal-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <span class="sidebar__brand-mark">G</span>
+      <span class="sidebar__brand-word">Growcus</span>
+    </div>
+    <div class="sidebar__institute" id="sidebarInstitute">Loading institute…</div>
+    <nav>
+      <a href="#" class="active" data-target="dashboard" data-label="Dashboard">📊 <span>Dashboard</span></a>
+      <a href="#" data-target="attendance" data-label="Attendance Register">✅ <span>Attendance Register</span></a>
+      <a href="#" data-target="gradebook" data-label="Gradebook">📘 <span>Gradebook</span></a>
+      <a href="#" data-target="assignments" data-label="Assignments">📝 <span>Assignments</span></a>
+      <a href="#" data-target="timetable" data-label="Timetable">🗓️ <span>Timetable</span></a>
+      <a href="#" data-target="notices" data-label="Notices">📣 <span>Notices</span></a>
+    </nav>
+    <div class="sidebar__foot">Signed in as Teacher · Growcus Prototype</div>
+  </aside>
+
+  <div style="flex:1; display:flex; flex-direction:column;">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="content">
+      <div class="content-head">
+        <h1 id="pageHeading">Dashboard</h1>
+        <p id="teacherSubHeading">Your classes and today's to-dos.</p>
+      </div>
+
+      <!-- ============ DASHBOARD ============ -->
+      <section data-section="dashboard">
+        <div class="kpi-grid" id="teacherKpis"></div>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Today's classes</h2><p>Tap Attendance Register to mark a class in under a minute.</p></div></div>
+          <div id="todayClasses"></div>
+        </div>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Latest notices</h2></div></div>
+          <div id="teacherNoticePreview"></div>
+        </div>
+      </section>
+
+      <!-- ============ ATTENDANCE ============ -->
+      <section data-section="attendance" hidden>
+        <div class="panel">
+          <div class="panel__head">
+            <div><h2>Mark attendance</h2><p>All students default to Present — tap a card to flip it to Absent.</p></div>
+            <select class="pill-tabs" id="classPicker" style="border-radius:10px;padding:.5rem .8rem;border:1.5px solid var(--portal-line);"></select>
+          </div>
+          <div class="roster-grid" id="rosterGrid"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+            <span id="absentCount" style="font-size:.85rem; color:var(--muted); font-weight:600;">0 marked absent</span>
+            <button class="btn" style="background:var(--portal-accent); color:#fff;" id="lockAttendanceBtn" type="button">🔒 Lock register &amp; notify parents</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ GRADEBOOK ============ -->
+      <section data-section="gradebook" hidden>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Gradebook</h2><p>Enter marks out of 100 for the selected class.</p></div></div>
+          <table class="gtable" id="gradebookTable"></table>
+          <button class="btn" style="background:var(--portal-accent); color:#fff; margin-top:1rem;" id="saveGradesBtn" type="button">Save marks</button>
+        </div>
+      </section>
+
+      <!-- ============ ASSIGNMENTS ============ -->
+      <section data-section="assignments" hidden>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Create an assignment</h2><p>Appears instantly as a quest on the Student portal.</p></div></div>
+          <form id="assignForm">
+            <div class="field"><label for="assignTitle">Title</label><input id="assignTitle" required placeholder="e.g. Trigonometry worksheet #3"></div>
+            <div class="field"><label for="assignGrade">For grade / class</label><input id="assignGrade" required placeholder="e.g. Grade 10 - Board Batch"></div>
+            <div class="field"><label for="assignXp">XP reward</label><input id="assignXp" type="number" value="150" required></div>
+            <button class="btn" style="background:var(--portal-accent); color:#fff;" type="submit">Publish assignment</button>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Published assignments</h2></div></div>
+          <div id="assignmentList"></div>
+        </div>
+      </section>
+
+      <!-- ============ TIMETABLE ============ -->
+      <section data-section="timetable" hidden>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Weekly timetable</h2><p>Your teaching slots for this week.</p></div></div>
+          <div style="overflow-x:auto;"><table class="timetable" id="timetableGrid"></table></div>
+        </div>
+      </section>
+
+      <!-- ============ NOTICES ============ -->
+      <section data-section="notices" hidden>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Institute notices</h2></div></div>
+          <div id="noticeListTeacher"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div id="toastHost"></div>
+
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/portal-common.js"></script>
+<script src="js/teacher.js"></script>
+</body>
+</html>

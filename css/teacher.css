@@ -1,0 +1,39 @@
+/* =========================================================
+   GROWCUS — Teacher Portal (Purple & White / Studies)
+   ========================================================= */
+body.theme-teacher{
+  --portal-bg:#faf8ff;
+  --portal-surface:#ffffff;
+  --portal-accent:#7c3aed;
+  --portal-accent-ink:#ffffff;
+  --portal-line:#e7defc;
+  --portal-sidebar:#241238;
+  --portal-sidebar-ink:#cbb8ea;
+}
+body.theme-teacher .content{
+  background-image:repeating-linear-gradient(180deg, rgba(124,58,237,.05) 0px, rgba(124,58,237,.05) 1px, transparent 1px, transparent 34px);
+}
+body.theme-teacher .sidebar{ background:linear-gradient(190deg,#241238,#3b1d63 60%,#241238); }
+body.theme-teacher .kpi-card{ border-top:3px solid var(--portal-accent); }
+
+.roster-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:.7rem; margin-bottom:1.2rem; }
+.roster-card{
+  border:1.5px solid var(--portal-line); border-radius:12px; padding:.7rem; cursor:pointer; text-align:center;
+  background:#fff; transition:transform .18s ease, background .2s ease, border-color .2s ease;
+  position:relative; overflow:hidden;
+}
+.roster-card:hover{ transform:translateY(-3px); }
+.roster-card.absent{ background:#fef2f2; border-color:#fecaca; }
+.roster-card__avatar{
+  width:40px; height:40px; border-radius:50%; margin:0 auto .4rem; display:grid; place-items:center;
+  background:var(--portal-accent); color:#fff; font-weight:700; font-size:.85rem;
+}
+.roster-card__name{ font-size:.78rem; font-weight:700; }
+.roster-card__status{ font-size:.68rem; margin-top:.25rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; }
+.roster-card.present .roster-card__status{ color:#16a34a; }
+.roster-card.absent .roster-card__status{ color:#dc2626; }
+
+.timetable{ width:100%; border-collapse:collapse; font-size:.82rem; }
+.timetable th, .timetable td{ border:1px solid var(--portal-line); padding:.6rem; text-align:center; }
+.timetable th{ background:#f3edfe; }
+.timetable td.slot-filled{ background:#ede9fe; font-weight:600; }

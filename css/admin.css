@@ -1,0 +1,53 @@
+/* =========================================================
+   GROWCUS — Admin Portal (Blue & White)
+   ========================================================= */
+body.theme-admin{
+  --portal-bg:#eef3fb;
+  --portal-surface:#ffffff;
+  --portal-accent:#1d4ed8;
+  --portal-accent-ink:#ffffff;
+  --portal-line:#dbe4f3;
+  --portal-sidebar:#0b1e46;
+  --portal-sidebar-ink:#b7c6e6;
+}
+body.theme-admin .sidebar{
+  background:linear-gradient(190deg,#0b1e46,#122a5c 60%,#0b1e46);
+  border-right:1px solid #0a1938;
+}
+body.theme-admin .sidebar nav a.active{
+  box-shadow:0 6px 16px -6px rgba(29,78,216,.7);
+}
+body.theme-admin .kpi-card{ border-top:3px solid var(--portal-accent); }
+body.theme-admin .topbar{ box-shadow:0 1px 0 rgba(29,78,216,.06); }
+
+.admin-hero{
+  background:linear-gradient(120deg,#0b1e46,#1d4ed8 65%,#3b82f6);
+  color:#fff; border-radius:var(--radius-lg); padding:1.6rem 1.8rem; margin-bottom:1.6rem;
+  display:flex; justify-content:space-between; align-items:center; gap:1.5rem; flex-wrap:wrap;
+  position:relative; overflow:hidden;
+}
+.admin-hero::after{
+  content:""; position:absolute; right:-40px; bottom:-60px; width:220px; height:220px; border-radius:50%;
+  background:rgba(255,255,255,.08);
+}
+.admin-hero h2{ font-size:1.25rem; margin-bottom:.3rem; }
+.admin-hero p{ font-size:.85rem; opacity:.85; max-width:46ch; }
+.admin-hero__stats{ display:flex; gap:1.6rem; }
+.admin-hero__stat{ text-align:center; }
+.admin-hero__stat b{ display:block; font-size:1.3rem; font-family:var(--ff-display); }
+.admin-hero__stat span{ font-size:.7rem; opacity:.8; text-transform:uppercase; letter-spacing:.05em; }
+
+.notice-ticker{
+  background:#0b1e46; color:#fff; border-radius:999px; padding:.55rem 0; margin-bottom:1.6rem;
+}
+.notice-ticker .marquee__item{ font-size:.8rem; font-family:var(--ff-mono); padding:0 1.2rem; }
+
+.school-photo-row{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.8rem; margin-top:1rem; }
+.school-photo{
+  border-radius:12px; overflow:hidden; aspect-ratio:4/3; position:relative;
+  display:flex; align-items:flex-end; padding:.5rem .6rem; color:#fff; font-size:.72rem; font-weight:700;
+}
+.school-photo span{ position:relative; z-index:1; text-shadow:0 1px 4px rgba(0,0,0,.5); }
+
+.settings-grid{ display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+@media (max-width:760px){ .settings-grid{ grid-template-columns:1fr; } .admin-hero{ flex-direction:column; align-items:flex-start; } }

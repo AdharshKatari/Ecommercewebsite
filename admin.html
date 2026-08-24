@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Portal · Growcus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="portal-body theme-admin">
+
+<div class="portal-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <span class="sidebar__brand-mark">G</span>
+      <span class="sidebar__brand-word">Growcus</span>
+    </div>
+    <div class="sidebar__institute" id="sidebarInstitute">Loading institute…</div>
+    <nav>
+      <a href="#" class="active" data-target="dashboard" data-label="Dashboard">📊 <span>Dashboard</span></a>
+      <a href="#" data-target="admissions" data-label="Admissions CRM">🧲 <span>Admissions CRM</span></a>
+      <a href="#" data-target="fees" data-label="Fee Management">💰 <span>Fee Management</span></a>
+      <a href="#" data-target="attendance" data-label="Attendance Overview">🗓️ <span>Attendance Overview</span></a>
+      <a href="#" data-target="students" data-label="Students">🎓 <span>Students</span></a>
+      <a href="#" data-target="staff" data-label="Staff Directory">🧑‍🏫 <span>Staff Directory</span></a>
+      <a href="#" data-target="notices" data-label="Notices">📣 <span>Notices</span></a>
+      <a href="#" data-target="settings" data-label="Institute Settings">⚙️ <span>Institute Settings</span></a>
+    </nav>
+    <div class="sidebar__foot">Signed in as Admin · Growcus Prototype</div>
+  </aside>
+
+  <div style="flex:1; display:flex; flex-direction:column;">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="content">
+      <div class="content-head">
+        <h1 id="pageHeading">Dashboard</h1>
+        <p>Everything below is scoped only to your institute — nothing here is visible to other tenants.</p>
+      </div>
+
+      <!-- ============ DASHBOARD ============ -->
+      <section data-section="dashboard">
+        <div class="admin-hero">
+          <div>
+            <h2 id="heroInstituteName">Institute</h2>
+            <p id="heroTagline">Welcome back.</p>
+          </div>
+          <div class="admin-hero__stats" id="heroStats"></div>
+        </div>
+
+        <div class="notice-ticker marquee">
+          <div class="marquee__track" id="dashTicker"></div>
+        </div>
+
+        <div class="kpi-grid" id="dashKpis"></div>
+
+        <div class="panel">
+          <div class="panel__head">
+            <div><h2>Admissions pipeline snapshot</h2><p>Live count per stage — open Admissions CRM for full detail.</p></div>
+            <button class="btn" style="background:var(--portal-accent); color:#fff;" data-target="admissions" onclick="document.querySelector('[data-target=admissions]').click()">Open CRM →</button>
+          </div>
+          <div class="kanban" id="dashPipelineMini"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head"><div><h2>Campus at a glance</h2><p>Original illustrations, generated per institute — no stock photography used.</p></div></div>
+          <div class="school-photo-row" id="schoolPhotos"></div>
+        </div>
+      </section>
+
+      <!-- ============ ADMISSIONS CRM ============ -->
+      <section data-section="admissions" hidden>
+        <div class="panel">
+          <div class="panel__head">
+            <div><h2>Admissions CRM</h2><p>Pipeline: Inquiry → Application → Document Verification → Interview → Offer Sent → Enrolled.</p></div>
+            <button class="btn" style="background:var(--portal-accent); color:#fff;" id="addLeadBtn" type="button">+ Add lead</button>
+          </div>
+          <div class="kanban" id="leadKanban"></div>
+        </div>
+      </section>
+
+      <!-- ============ FEES ============ -->
+      <section data-section="fees" hidden>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Fee structure</h2><p>Batch-wise recurring fee configuration for this institute.</p></div>
+            <button class="btn" style="background:var(--portal-accent); color:#fff;" id="addFeeBatchBtn" type="button">+ Add batch</button>
+          </div>
+          <table class="gtable" id="feeStructureTable"></table>
+        </div>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Student dues ledger</h2><p>Click "Mark paid" to simulate a UPI collection and clear dues.</p></div></div>
+          <table class="gtable" id="duesTable"></table>
+        </div>
+      </section>
+
+      <!-- ============ ATTENDANCE ============ -->
+      <section data-section="attendance" hidden>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Attendance overview</h2><p>Rolls up attendance percentage per student, institute-wide.</p></div></div>
+          <div id="attendanceBars"></div>
+        </div>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Recent attendance activity</h2><p>Populated live when a teacher locks a register in the Teacher portal.</p></div></div>
+          <div id="attendanceLogList"></div>
+        </div>
+      </section>
+
+      <!-- ============ STUDENTS ============ -->
+      <section data-section="students" hidden>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Student roster</h2><p>Every enrolled student in this institute.</p></div></div>
+          <table class="gtable" id="studentsTable"></table>
+        </div>
+      </section>
+
+      <!-- ============ STAFF ============ -->
+      <section data-section="staff" hidden>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Staff directory</h2><p>Teaching staff and the classes they own.</p></div>
+            <button class="btn" style="background:var(--portal-accent); color:#fff;" id="addStaffBtn" type="button">+ Add staff</button>
+          </div>
+          <table class="gtable" id="staffTable"></table>
+        </div>
+      </section>
+
+      <!-- ============ NOTICES ============ -->
+      <section data-section="notices" hidden>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Post a notice</h2><p>Goes out to Teacher, Student and Parent portals instantly.</p></div></div>
+          <form id="noticeForm">
+            <div class="field"><label for="noticeTitle">Title</label><input id="noticeTitle" required placeholder="e.g. PTM on 18 July"></div>
+            <div class="field"><label for="noticeBody">Message</label><textarea id="noticeBody" rows="3" required placeholder="Details for parents/students/teachers"></textarea></div>
+            <button class="btn" style="background:var(--portal-accent); color:#fff;" type="submit">Publish notice</button>
+          </form>
+        </div>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Published notices</h2></div></div>
+          <div id="noticeListAdmin"></div>
+        </div>
+      </section>
+
+      <!-- ============ SETTINGS ============ -->
+      <section data-section="settings" hidden>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Institute branding</h2><p>Changes reflect instantly across all four portals for this institute.</p></div></div>
+          <form id="settingsForm" class="settings-grid">
+            <div class="field"><label for="setName">Institute name</label><input id="setName"></div>
+            <div class="field"><label for="setTagline">Tagline</label><input id="setTagline"></div>
+            <div class="field"><label for="setCity">City</label><input id="setCity"></div>
+            <div class="field"><label for="setPrincipal">Principal</label><input id="setPrincipal"></div>
+            <div class="field" style="grid-column:1/-1;">
+              <button class="btn" style="background:var(--portal-accent); color:#fff;" type="submit">Save institute settings</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div id="toastHost"></div>
+
+<!-- Add lead modal -->
+<div class="modal-backdrop" id="leadModal">
+  <div class="modal">
+    <h3>Add admission lead</h3>
+    <form id="leadForm">
+      <div class="field"><label for="leadName">Student name</label><input id="leadName" required></div>
+      <div class="field"><label for="leadGrade">Applying for grade</label><input id="leadGrade" required placeholder="e.g. Grade 8"></div>
+      <div class="field"><label for="leadPhone">Contact number</label><input id="leadPhone" required></div>
+      <div class="field"><label for="leadSource">Source</label>
+        <select id="leadSource"><option>Walk-in</option><option>Website</option><option>Referral</option></select>
+      </div>
+      <button class="btn" style="background:var(--portal-accent); color:#fff; width:100%;" type="submit">Add to pipeline</button>
+    </form>
+  </div>
+</div>
+
+<!-- Add staff modal -->
+<div class="modal-backdrop" id="staffModal">
+  <div class="modal">
+    <h3>Add staff member</h3>
+    <form id="staffForm">
+      <div class="field"><label for="staffName">Name</label><input id="staffName" required></div>
+      <div class="field"><label for="staffSubject">Subject</label><input id="staffSubject" required></div>
+      <div class="field"><label for="staffClasses">Classes</label><input id="staffClasses" placeholder="e.g. 10-A, 9-B" required></div>
+      <div class="field"><label for="staffPhone">Phone</label><input id="staffPhone" required></div>
+      <button class="btn" style="background:var(--portal-accent); color:#fff; width:100%;" type="submit">Add staff member</button>
+    </form>
+  </div>
+</div>
+
+<!-- Add fee batch modal -->
+<div class="modal-backdrop" id="feeBatchModal">
+  <div class="modal">
+    <h3>Add fee batch</h3>
+    <form id="feeBatchForm">
+      <div class="field"><label for="fbName">Batch name</label><input id="fbName" required></div>
+      <div class="field"><label for="fbAmount">Amount (₹)</label><input id="fbAmount" type="number" required></div>
+      <div class="field"><label for="fbCycle">Billing cycle</label>
+        <select id="fbCycle"><option>Monthly</option><option>Quarterly</option><option>Annual</option></select>
+      </div>
+      <button class="btn" style="background:var(--portal-accent); color:#fff; width:100%;" type="submit">Add batch</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/portal-common.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

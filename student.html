@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portal · Growcus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/student.css">
+</head>
+<body class="portal-body theme-student">
+
+<div class="portal-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <span class="sidebar__brand-mark">G</span>
+      <span class="sidebar__brand-word">Growcus</span>
+    </div>
+    <div class="runner-figure" aria-hidden="true">
+      <svg width="60" height="60" viewBox="0 0 60 60">
+        <circle cx="30" cy="14" r="8" fill="#ffd166"/>
+        <rect x="20" y="24" width="20" height="20" rx="6" fill="#ec4899"/>
+        <rect x="14" y="26" width="8" height="16" rx="4" fill="#ffb703"/>
+        <rect x="38" y="26" width="8" height="16" rx="4" fill="#ffb703"/>
+        <rect x="21" y="44" width="7" height="14" rx="3" fill="#3b82f6"/>
+        <rect x="32" y="44" width="7" height="14" rx="3" fill="#3b82f6"/>
+      </svg>
+    </div>
+    <div class="sidebar__institute" id="sidebarInstitute">Loading institute…</div>
+    <nav>
+      <a href="#" class="active" data-target="dashboard" data-label="Dashboard">🏃 <span>The Run</span></a>
+      <a href="#" data-target="quests" data-label="Quests">🎯 <span>Quests</span></a>
+      <a href="#" data-target="grades" data-label="Grades">📈 <span>Grades</span></a>
+      <a href="#" data-target="timetable" data-label="Timetable">🗓️ <span>Timetable</span></a>
+      <a href="#" data-target="badges" data-label="Badge Vault">🏆 <span>Badge Vault</span></a>
+      <a href="#" data-target="notices" data-label="Notices">📣 <span>Notices</span></a>
+    </nav>
+    <div class="sidebar__foot">Signed in as Student · Growcus Prototype</div>
+  </aside>
+
+  <div style="flex:1; display:flex; flex-direction:column;">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="content">
+      <div class="content-head">
+        <h1 id="pageHeading">The Run</h1>
+        <p>No public leaderboards here — this is your run, your streak, your pace.</p>
+      </div>
+
+      <!-- ============ DASHBOARD ============ -->
+      <section data-section="dashboard">
+        <div class="run-hero">
+          <span class="coin c1">🪙</span><span class="coin c2">🪙</span><span class="coin c3">🪙</span><span class="coin c4">🪙</span>
+          <div class="run-hero__row">
+            <div>
+              <h2 id="runnerName">Runner</h2>
+              <p id="runnerRank">Level — Rookie</p>
+            </div>
+            <div class="run-stats">
+              <div class="run-stat"><b id="statXp">0</b><span>XP</span></div>
+              <div class="run-stat"><b id="statCoins">0</b><span>Coins</span></div>
+              <div class="run-stat"><b id="statStreak">0</b><span>Day streak 🔥</span></div>
+              <div class="run-stat"><b id="statAttendance">0%</b><span>Attendance</span></div>
+            </div>
+          </div>
+          <div class="xp-bar-wrap">
+            <div class="xp-bar"><div class="xp-bar__fill" id="xpFill" style="width:0%"></div></div>
+            <div class="xp-bar-label"><span id="xpLabel">0 / 0 XP</span><span>Next milestone →</span></div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__head"><div><h2>Today's track</h2><p>Three lanes, three ways to earn — pick any quest to launch it.</p></div></div>
+          <div class="track" id="miniTrack"></div>
+        </div>
+      </section>
+
+      <!-- ============ QUESTS ============ -->
+      <section data-section="quests" hidden>
+        <div class="panel">
+          <div class="panel__head"><div><h2>All quests</h2><p>Assignments from your teachers, reframed as runs.</p></div></div>
+          <div class="track" id="fullTrack"></div>
+        </div>
+      </section>
+
+      <!-- ============ GRADES ============ -->
+      <section data-section="grades" hidden>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Your grades</h2><p>Only visible to you, your teacher and your parent — never classmates.</p></div></div>
+          <table class="gtable" id="gradesTable" style="color:#f4f1ff;"></table>
+        </div>
+      </section>
+
+      <!-- ============ TIMETABLE ============ -->
+      <section data-section="timetable" hidden>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Your timetable</h2></div></div>
+          <div id="studentTimetable"></div>
+        </div>
+      </section>
+
+      <!-- ============ BADGES ============ -->
+      <section data-section="badges" hidden>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Badge vault</h2><p>Unlocked through consistency, not comparison.</p></div></div>
+          <div class="badge-wall" id="badgeWall"></div>
+        </div>
+      </section>
+
+      <!-- ============ NOTICES ============ -->
+      <section data-section="notices" hidden>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Notices</h2></div></div>
+          <div id="noticeListStudent"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div id="toastHost"></div>
+
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/portal-common.js"></script>
+<script src="js/student.js"></script>
+</body>
+</html>

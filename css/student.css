@@ -1,0 +1,106 @@
+/* =========================================================
+   GROWCUS — Student Portal (Subway-Run Adventure)
+   ========================================================= */
+body.theme-student{
+  --portal-bg:#160a2e;
+  --portal-surface:#1f1140;
+  --portal-accent:#ffb703;
+  --portal-accent-ink:#1a0f33;
+  --portal-line:#3a2568;
+  --portal-sidebar:#0d0620;
+  --portal-sidebar-ink:#c6b6ee;
+  color:#f4f1ff;
+}
+body.theme-student .content{
+  background:
+    radial-gradient(circle at 10% 0%, rgba(236,72,153,.25), transparent 45%),
+    radial-gradient(circle at 90% 10%, rgba(59,130,246,.22), transparent 45%),
+    var(--portal-bg);
+}
+body.theme-student .sidebar{ background:linear-gradient(190deg,#0d0620,#231045 60%,#0d0620); }
+body.theme-student .content-head h1{ color:#fff; }
+body.theme-student .content-head p{ color:#c6b6ee; }
+body.theme-student .kpi-card{ background:#1f1140; border-color:#3a2568; color:#fff; }
+body.theme-student .kpi-card__label{ color:#a996d6; }
+body.theme-student .panel{ background:#1f1140; border-color:#3a2568; color:#f4f1ff; }
+body.theme-student .panel__head p{ color:#a996d6; }
+body.theme-student .notice-item{ border-color:#3a2568; }
+body.theme-student .notice-item__meta{ color:#a996d6; }
+body.theme-student .topbar{ background:#1a0f33; border-color:#3a2568; }
+body.theme-student .topbar__institute{ color:#fff; }
+body.theme-student .topbar__role{ color:#a996d6; }
+body.theme-student .logout-btn{ border-color:#3a2568; color:#f4f1ff; }
+body.theme-student .empty-state{ color:#a996d6; }
+
+/* ---------- run track hero ---------- */
+.run-hero{
+  border-radius:var(--radius-lg); padding:1.6rem 1.8rem; margin-bottom:1.6rem; position:relative; overflow:hidden;
+  background:linear-gradient(120deg,#ff6a3d,#ec4899 55%,#7c3aed);
+  box-shadow:0 25px 60px -25px rgba(236,72,153,.6);
+}
+.run-hero__row{ display:flex; justify-content:space-between; align-items:center; gap:1.2rem; flex-wrap:wrap; position:relative; z-index:1; }
+.run-hero h2{ font-size:1.4rem; color:#fff; }
+.run-hero p{ color:rgba(255,255,255,.88); font-size:.85rem; margin-top:.3rem; }
+.run-stats{ display:flex; gap:1.2rem; flex-wrap:wrap; }
+.run-stat{
+  background:rgba(255,255,255,.16); border-radius:14px; padding:.7rem 1.1rem; text-align:center; min-width:84px;
+  backdrop-filter:blur(6px);
+}
+.run-stat b{ display:block; font-family:var(--ff-display); font-size:1.2rem; color:#fff; }
+.run-stat span{ font-size:.66rem; text-transform:uppercase; letter-spacing:.06em; color:rgba(255,255,255,.85); }
+.run-hero .coin{ position:absolute; font-size:1.4rem; animation:floatY 3s ease-in-out infinite; opacity:.55; }
+.c1{ top:14%; left:6%; } .c2{ top:60%; left:16%; animation-delay:.4s; } .c3{ top:20%; right:10%; animation-delay:.8s; } .c4{ top:65%; right:20%; animation-delay:1.2s; }
+
+.xp-bar-wrap{ margin-top:1.2rem; position:relative; z-index:1; }
+.xp-bar{ height:14px; border-radius:999px; background:rgba(255,255,255,.25); overflow:hidden; }
+.xp-bar__fill{
+  height:100%; border-radius:999px;
+  background:linear-gradient(90deg,#ffe27a,#ffb703);
+  box-shadow:0 0 12px rgba(255,183,3,.8);
+  animation:growBar 1.2s cubic-bezier(.22,1,.36,1) both;
+}
+.xp-bar-label{ display:flex; justify-content:space-between; font-size:.75rem; color:#fff; margin-top:.4rem; font-weight:700; }
+
+/* ---------- lane track for quests ---------- */
+.track{ display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+.lane{
+  background:repeating-linear-gradient(180deg, rgba(255,255,255,.03) 0 26px, rgba(255,255,255,.07) 26px 30px);
+  border:1.5px dashed #3a2568; border-radius:var(--radius-lg); padding:1rem; min-height:220px;
+  display:flex; flex-direction:column; gap:.8rem;
+}
+.lane__label{ font-family:var(--ff-mono); font-size:.7rem; text-transform:uppercase; letter-spacing:.08em; color:#a996d6; }
+.quest-card{
+  background:linear-gradient(150deg,#291854,#1a0f33); border:1.5px solid #4a2f85; border-radius:14px;
+  padding:.9rem 1rem; position:relative; overflow:hidden; transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease;
+}
+.quest-card:hover{ transform:translateY(-4px) scale(1.02); box-shadow:0 16px 30px -12px rgba(124,58,237,.6); }
+.quest-card__title{ font-weight:700; font-size:.9rem; color:#fff; }
+.quest-card__meta{ font-size:.72rem; color:#a996d6; margin-top:.25rem; }
+.quest-card__reward{ display:inline-flex; align-items:center; gap:.3rem; margin-top:.6rem; font-size:.75rem; color:#ffd166; font-weight:800; }
+.quest-card__reward .coin-ico{ animation:spin 3s linear infinite; display:inline-block; }
+.quest-btn{
+  margin-top:.7rem; width:100%; padding:.55rem; border-radius:10px; border:none; font-weight:800; font-size:.8rem;
+  background:linear-gradient(90deg,#ffb703,#ff6a3d); color:#1a0f33;
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1);
+}
+.quest-btn:hover{ transform:scale(1.04); }
+.quest-btn:disabled{ background:#2f2a52; color:#8b7fc0; cursor:default; transform:none; }
+
+/* ---------- streak / badges ---------- */
+.badge-wall{ display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:.8rem; }
+.badge-tile{
+  background:#1a0f33; border:1.5px solid #3a2568; border-radius:14px; padding:1rem .7rem; text-align:center;
+  transition:transform .2s ease;
+}
+.badge-tile.unlocked{ border-color:#ffb703; }
+.badge-tile:hover{ transform:translateY(-3px); }
+.badge-tile__icon{ font-size:1.6rem; margin-bottom:.4rem; }
+.badge-tile.locked .badge-tile__icon{ filter:grayscale(1) brightness(.5); }
+.badge-tile__name{ font-size:.72rem; font-weight:700; color:#fff; }
+.badge-tile.locked .badge-tile__name{ color:#8b7fc0; }
+
+/* runner figure in sidebar */
+.runner-figure{ display:flex; justify-content:center; padding:.4rem 0 .8rem; }
+.runner-figure svg{ animation:floatY 2.2s ease-in-out infinite; }
+
+@media (max-width:900px){ .track{ grid-template-columns:1fr; } }

@@ -1,0 +1,44 @@
+/* =========================================================
+   GROWCUS — Parent Portal (Thick Green + Contrast)
+   ========================================================= */
+body.theme-parent{
+  --portal-bg:#f0f9f2;
+  --portal-surface:#ffffff;
+  --portal-accent:#047857;
+  --portal-accent-ink:#ffffff;
+  --portal-line:#cdeadb;
+  --portal-sidebar:#04241a;
+  --portal-sidebar-ink:#b6ded0;
+}
+body.theme-parent .sidebar{ background:linear-gradient(190deg,#04241a,#0b3b2a 60%,#04241a); border-right:4px solid #f59e0b; }
+body.theme-parent .sidebar nav a.active{ background:#f59e0b; color:#1a0f00; }
+body.theme-parent .kpi-card{ border-top:4px solid var(--portal-accent); }
+body.theme-parent .topbar{ border-bottom:3px solid #047857; }
+
+.child-card{
+  background:linear-gradient(120deg,#047857,#04241a); color:#fff; border-radius:var(--radius-lg);
+  padding:1.6rem 1.8rem; margin-bottom:1.6rem; display:flex; gap:1.4rem; align-items:center; flex-wrap:wrap;
+  position:relative; overflow:hidden;
+}
+.child-card::after{ content:""; position:absolute; right:-30px; top:-30px; width:160px; height:160px; border-radius:50%; background:rgba(245,158,11,.18); }
+.child-card__avatar{
+  width:74px; height:74px; border-radius:20px; background:#f59e0b; color:#1a0f00; display:grid; place-items:center;
+  font-family:var(--ff-display); font-weight:900; font-size:1.6rem; flex-shrink:0;
+}
+.child-card__info h2{ font-size:1.25rem; }
+.child-card__info p{ font-size:.85rem; opacity:.88; margin-top:.2rem; }
+.child-card__pills{ display:flex; gap:.6rem; margin-top:.7rem; flex-wrap:wrap; }
+.child-card__pills span{ background:rgba(255,255,255,.16); padding:.3rem .7rem; border-radius:999px; font-size:.74rem; font-weight:700; }
+
+.safety-banner{
+  display:flex; align-items:center; gap:.7rem; background:#d1fae5; border:1.5px solid #6ee7b7; color:#065f46;
+  padding:.8rem 1rem; border-radius:12px; font-size:.85rem; font-weight:600; margin-bottom:1.4rem;
+  animation:fadeUp .4s ease both;
+}
+
+.pay-btn{
+  background:linear-gradient(90deg,#f59e0b,#fbbf24); color:#1a0f00; border:none; font-weight:800;
+  padding:.8rem 1.4rem; border-radius:12px; transition:transform .2s cubic-bezier(.34,1.56,.64,1);
+}
+.pay-btn:hover{ transform:translateY(-3px) scale(1.02); }
+.pay-btn:disabled{ background:#cbd5e1; color:#64748b; }

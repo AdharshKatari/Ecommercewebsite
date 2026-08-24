@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parent Portal · Growcus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/shell.css">
+<link rel="stylesheet" href="css/parent.css">
+</head>
+<body class="portal-body theme-parent">
+
+<div class="portal-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar__brand">
+      <span class="sidebar__brand-mark">G</span>
+      <span class="sidebar__brand-word">Growcus</span>
+    </div>
+    <div class="sidebar__institute" id="sidebarInstitute">Loading institute…</div>
+    <nav>
+      <a href="#" class="active" data-target="dashboard" data-label="Dashboard">🏠 <span>Dashboard</span></a>
+      <a href="#" data-target="attendance" data-label="Attendance">🗓️ <span>Attendance</span></a>
+      <a href="#" data-target="fees" data-label="Fees & Payments">💳 <span>Fees &amp; Payments</span></a>
+      <a href="#" data-target="notices" data-label="Notices">📣 <span>Notices</span></a>
+      <a href="#" data-target="teachers" data-label="Teachers">🧑‍🏫 <span>Teachers</span></a>
+    </nav>
+    <div class="sidebar__foot">Signed in as Parent · Growcus Prototype</div>
+  </aside>
+
+  <div style="flex:1; display:flex; flex-direction:column;">
+    <header class="topbar" id="topbar"></header>
+
+    <main class="content">
+      <div class="content-head">
+        <h1 id="pageHeading">Dashboard</h1>
+        <p>Everything about your child, in one auditable place — no chasing WhatsApp groups.</p>
+      </div>
+
+      <!-- ============ DASHBOARD ============ -->
+      <section data-section="dashboard">
+        <div class="child-card">
+          <div class="child-card__avatar" id="childAvatar">--</div>
+          <div class="child-card__info">
+            <h2 id="childName">Loading…</h2>
+            <p id="childMeta"></p>
+            <div class="child-card__pills" id="childPills"></div>
+          </div>
+        </div>
+
+        <div class="safety-banner" id="safetyBanner">🛡️ Attendance not marked yet today.</div>
+
+        <div class="kpi-grid" id="parentKpis"></div>
+
+        <div class="panel">
+          <div class="panel__head"><div><h2>Latest notices</h2></div></div>
+          <div id="noticePreviewParent"></div>
+        </div>
+      </section>
+
+      <!-- ============ ATTENDANCE ============ -->
+      <section data-section="attendance" hidden>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Attendance record</h2><p>Overall percentage and the most recent class-level updates.</p></div></div>
+          <div class="pbar" style="margin-bottom:1rem;"><div class="pbar__fill" id="parentAttFill" style="width:0%"></div></div>
+          <div id="parentAttendanceLog"></div>
+        </div>
+      </section>
+
+      <!-- ============ FEES ============ -->
+      <section data-section="fees" hidden>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Fee status</h2><p>Simulated one-click UPI settlement.</p></div></div>
+          <table class="gtable" id="parentFeeTable"></table>
+          <button class="pay-btn" id="payNowBtn" type="button" style="margin-top:1rem;">⚡ Pay now via UPI</button>
+        </div>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Payment history</h2></div></div>
+          <div id="paymentHistory"></div>
+        </div>
+      </section>
+
+      <!-- ============ NOTICES ============ -->
+      <section data-section="notices" hidden>
+        <div class="panel">
+          <div class="panel__head"><div><h2>All notices</h2></div></div>
+          <div id="noticeListParent"></div>
+        </div>
+      </section>
+
+      <!-- ============ TEACHERS ============ -->
+      <section data-section="teachers" hidden>
+        <div class="panel">
+          <div class="panel__head"><div><h2>Your child's teachers</h2></div></div>
+          <table class="gtable" id="teacherContactTable"></table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div id="toastHost"></div>
+
+<script src="js/data.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/portal-common.js"></script>
+<script src="js/parent.js"></script>
+</body>
+</html>

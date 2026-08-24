@@ -1,0 +1,200 @@
+/* =========================================================
+   GROWCUS — Base Design System
+   Shared by every page. Each portal then layers its own
+   theme file (admin.css / teacher.css / student.css / parent.css)
+   on top of these tokens.
+   ========================================================= */
+
+:root{
+  --ink:#0b1220;
+  --paper:#ffffff;
+  --muted:#64748b;
+  --line:#e2e8f0;
+  --radius:14px;
+  --radius-lg:22px;
+  --shadow-sm:0 1px 2px rgba(15,23,42,.06), 0 1px 1px rgba(15,23,42,.04);
+  --shadow-md:0 10px 30px -12px rgba(15,23,42,.25);
+  --shadow-lg:0 25px 60px -20px rgba(15,23,42,.35);
+  --ff-display:"Poppins","Segoe UI",sans-serif;
+  --ff-body:"Inter","Segoe UI",sans-serif;
+  --ff-mono:"JetBrains Mono","Consolas",monospace;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  font-family:var(--ff-body);
+  color:var(--ink);
+  background:var(--paper);
+  -webkit-font-smoothing:antialiased;
+}
+img{ max-width:100%; display:block; }
+a{ color:inherit; text-decoration:none; }
+button{ font-family:inherit; cursor:pointer; }
+ul{ margin:0; padding:0; list-style:none; }
+h1,h2,h3,h4{ font-family:var(--ff-display); margin:0; }
+p{ margin:0; }
+
+::selection{ background:#c7d2fe; }
+
+/* Focus visibility for keyboard users */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+  outline:3px solid #6366f1;
+  outline-offset:2px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important; }
+}
+
+/* =========================================================
+   KEYFRAME LIBRARY
+   ========================================================= */
+@keyframes fadeUp{
+  from{ opacity:0; transform:translateY(18px); }
+  to{ opacity:1; transform:translateY(0); }
+}
+@keyframes fadeIn{ from{ opacity:0;} to{ opacity:1;} }
+@keyframes floatY{
+  0%,100%{ transform:translateY(0); }
+  50%{ transform:translateY(-8px); }
+}
+@keyframes pulseRing{
+  0%{ box-shadow:0 0 0 0 rgba(99,102,241,.45); }
+  70%{ box-shadow:0 0 0 14px rgba(99,102,241,0); }
+  100%{ box-shadow:0 0 0 0 rgba(99,102,241,0); }
+}
+@keyframes shimmer{
+  0%{ background-position:-200% 0; }
+  100%{ background-position:200% 0; }
+}
+@keyframes marqueeScroll{
+  from{ transform:translateX(0); }
+  to{ transform:translateX(-50%); }
+}
+@keyframes spin{ from{ transform:rotate(0);} to{ transform:rotate(360deg);} }
+@keyframes popIn{
+  0%{ opacity:0; transform:scale(.85); }
+  70%{ transform:scale(1.03); }
+  100%{ opacity:1; transform:scale(1); }
+}
+@keyframes growBar{ from{ width:0; } }
+@keyframes flagWave{
+  0%,100%{ transform:skewY(0deg); }
+  50%{ transform:skewY(.6deg); }
+}
+@keyframes tickerBlink{
+  0%,100%{ opacity:1; } 50%{ opacity:.35; }
+}
+
+/* =========================================================
+   MARQUEE COMPONENT (used for KPI tickers / notice strips)
+   ========================================================= */
+.marquee{
+  overflow:hidden;
+  white-space:nowrap;
+  position:relative;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
+}
+.marquee__track{
+  display:inline-flex;
+  gap:2.5rem;
+  animation:marqueeScroll 22s linear infinite;
+  will-change:transform;
+}
+.marquee:hover .marquee__track{ animation-play-state:paused; }
+.marquee__item{ display:inline-flex; align-items:center; gap:.5rem; }
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+  font-weight:700; font-size:.92rem; padding:.75rem 1.3rem;
+  border-radius:999px; border:1px solid transparent;
+  transition:transform .18s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease, background .2s ease, border-color .2s ease;
+  transform-origin:center;
+}
+.btn:hover{ transform:translateY(-3px) scale(1.02); }
+.btn:active{ transform:translateY(-1px) scale(.98); }
+
+/* =========================================================
+   CARD
+   ========================================================= */
+.card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  transition:transform .25s ease, box-shadow .25s ease, inset .25s ease;
+}
+.card--hover:hover{
+  transform:translateY(-4px);
+  box-shadow:var(--shadow-md);
+}
+.card--pressable:active{
+  transform:scale(.985);
+  box-shadow:inset 0 2px 6px rgba(15,23,42,.12);
+}
+
+/* =========================================================
+   TOAST
+   ========================================================= */
+#toastHost{
+  position:fixed; right:1.25rem; bottom:1.25rem; z-index:9999;
+  display:flex; flex-direction:column; gap:.6rem;
+}
+.toast{
+  min-width:260px; max-width:340px;
+  background:var(--ink); color:#fff;
+  padding:.85rem 1.1rem; border-radius:12px;
+  font-size:.85rem; line-height:1.4;
+  box-shadow:var(--shadow-lg);
+  animation:popIn .35s cubic-bezier(.34,1.56,.64,1) both;
+  border-left:4px solid #22c55e;
+}
+.toast.warn{ border-left-color:#f59e0b; }
+.toast.error{ border-left-color:#ef4444; }
+.toast.fade-out{ animation:fadeIn .3s ease reverse both; }
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+.modal-backdrop{
+  position:fixed; inset:0; background:rgba(8,11,20,.6);
+  backdrop-filter:blur(6px);
+  display:none; align-items:center; justify-content:center;
+  padding:1rem; z-index:999; animation:fadeIn .2s ease both;
+}
+.modal-backdrop.open{ display:flex; }
+.modal{
+  background:#fff; border-radius:var(--radius-lg);
+  width:min(460px,100%); padding:1.75rem;
+  box-shadow:var(--shadow-lg);
+  animation:popIn .3s cubic-bezier(.34,1.56,.64,1) both;
+  max-height:90vh; overflow-y:auto;
+}
+
+/* form basics reused everywhere */
+.field{ display:flex; flex-direction:column; gap:.35rem; margin-bottom:.9rem; }
+.field label{ font-size:.78rem; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+.field input, .field select, .field textarea{
+  padding:.7rem .85rem; border:1.5px solid var(--line); border-radius:10px;
+  font-size:.92rem; font-family:inherit; transition:border-color .2s ease, box-shadow .2s ease;
+  background:#fff; color:var(--ink);
+}
+.field input:focus, .field select:focus, .field textarea:focus{
+  border-color:#6366f1; box-shadow:0 0 0 3px rgba(99,102,241,.15); outline:none;
+}
+
+/* =========================================================
+   UTILS
+   ========================================================= */
+.visually-hidden{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); }
+.skeleton{
+  background:linear-gradient(90deg,#eef1f6 25%,#e2e6ee 37%,#eef1f6 63%);
+  background-size:400% 100%; animation:shimmer 1.4s ease infinite;
+  border-radius:8px;
+}

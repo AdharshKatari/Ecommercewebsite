@@ -1,0 +1,167 @@
+/* =========================================================
+   GROWCUS — Portal Shell
+   Generic structural layout shared by all 4 portals. Each
+   portal stylesheet overrides the --portal-* custom
+   properties and adds its own flourishes on top.
+   ========================================================= */
+
+:root{
+  --portal-bg:#f4f6fb;
+  --portal-surface:#ffffff;
+  --portal-accent:#1d4ed8;
+  --portal-accent-ink:#ffffff;
+  --portal-line:#e2e8f0;
+  --portal-sidebar:#0b1220;
+  --portal-sidebar-ink:#cbd5e1;
+}
+
+body.portal-body{ background:var(--portal-bg); min-height:100vh; }
+
+.portal-shell{ display:flex; min-height:100vh; }
+
+/* ---------- sidebar ---------- */
+.sidebar{
+  width:264px; flex-shrink:0; background:var(--portal-sidebar); color:var(--portal-sidebar-ink);
+  display:flex; flex-direction:column; padding:1.4rem 1.1rem; gap:1.6rem;
+  position:sticky; top:0; height:100vh; overflow-y:auto;
+}
+.sidebar__brand{ display:flex; align-items:center; gap:.6rem; padding:.2rem .2rem .6rem; }
+.sidebar__brand-mark{
+  width:34px; height:34px; border-radius:10px; display:grid; place-items:center;
+  background:var(--portal-accent); color:var(--portal-accent-ink); font-weight:800; font-family:var(--ff-display);
+}
+.sidebar__brand-word{ font-family:var(--ff-display); font-weight:800; color:#fff; letter-spacing:-.01em; }
+.sidebar__institute{ font-size:.72rem; color:var(--portal-sidebar-ink); opacity:.75; padding:0 .2rem; line-height:1.4; }
+
+.sidebar nav{ display:flex; flex-direction:column; gap:.25rem; flex:1; }
+.sidebar nav a{
+  display:flex; align-items:center; gap:.7rem; padding:.65rem .8rem; border-radius:10px;
+  font-size:.88rem; font-weight:600; color:var(--portal-sidebar-ink);
+  transition:background .2s ease, color .2s ease, transform .2s ease;
+}
+.sidebar nav a:hover{ background:rgba(255,255,255,.08); transform:translateX(2px); }
+.sidebar nav a.active{ background:var(--portal-accent); color:var(--portal-accent-ink); }
+.sidebar__icon{ width:18px; text-align:center; }
+
+.sidebar__foot{ font-size:.72rem; color:var(--portal-sidebar-ink); opacity:.6; padding:.2rem; }
+
+/* ---------- topbar ---------- */
+.topbar{
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  background:var(--portal-surface); border-bottom:1px solid var(--portal-line);
+  padding:.9rem 1.6rem; position:sticky; top:0; z-index:10;
+}
+.topbar__brand{ display:flex; align-items:center; gap:.7rem; }
+.topbar__badge{
+  width:38px; height:38px; border-radius:10px; display:grid; place-items:center;
+  background:var(--portal-accent); color:var(--portal-accent-ink); font-family:var(--ff-display); font-weight:800;
+}
+.topbar__institute{ font-weight:700; font-size:.92rem; }
+.topbar__role{ font-size:.75rem; color:var(--muted); }
+.topbar__user{ display:flex; align-items:center; gap:.7rem; }
+.topbar__userinfo{ text-align:right; }
+.topbar__username{ display:block; font-weight:700; font-size:.85rem; }
+.topbar__loginid{ display:block; font-size:.72rem; color:var(--muted); font-family:var(--ff-mono); }
+.topbar__avatar{
+  width:36px; height:36px; border-radius:50%; background:var(--portal-accent); color:var(--portal-accent-ink);
+  display:grid; place-items:center; font-weight:700; font-size:.8rem;
+}
+.logout-btn{
+  background:transparent; border:1.5px solid var(--portal-line); color:var(--ink);
+  padding:.5rem 1rem; font-size:.8rem; border-radius:999px;
+}
+.logout-btn:hover{ background:#fee2e2; border-color:#fecaca; color:#b91c1c; transform:translateY(-2px); }
+
+/* ---------- content ---------- */
+.content{ flex:1; padding:1.8rem 1.8rem 3rem; max-width:1280px; }
+.content-head{ margin-bottom:1.6rem; }
+.content-head h1{ font-size:1.5rem; letter-spacing:-.01em; }
+.content-head p{ color:var(--muted); font-size:.9rem; margin-top:.25rem; }
+
+section[data-section]{ animation:fadeUp .4s ease both; }
+
+/* ---------- KPI cards ---------- */
+.kpi-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:1rem; margin-bottom:1.8rem; }
+.kpi-card{
+  background:var(--portal-surface); border:1px solid var(--portal-line); border-radius:var(--radius);
+  padding:1.2rem 1.3rem; box-shadow:var(--shadow-sm); position:relative; overflow:hidden;
+}
+.kpi-card__label{ font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); font-weight:700; }
+.kpi-card__value{ font-family:var(--ff-display); font-size:1.7rem; font-weight:800; margin-top:.35rem; }
+.kpi-card__delta{ font-size:.78rem; margin-top:.35rem; font-weight:600; }
+.kpi-card__delta.up{ color:#16a34a; }
+.kpi-card__delta.down{ color:#dc2626; }
+.kpi-card::after{
+  content:""; position:absolute; right:-20px; top:-20px; width:80px; height:80px; border-radius:50%;
+  background:var(--portal-accent); opacity:.08;
+}
+
+/* ---------- generic panel ---------- */
+.panel{
+  background:var(--portal-surface); border:1px solid var(--portal-line); border-radius:var(--radius-lg);
+  padding:1.4rem 1.5rem; box-shadow:var(--shadow-sm); margin-bottom:1.5rem;
+}
+.panel__head{ display:flex; justify-content:space-between; align-items:center; gap:1rem; margin-bottom:1.1rem; flex-wrap:wrap; }
+.panel__head h2{ font-size:1.05rem; }
+.panel__head p{ font-size:.8rem; color:var(--muted); margin-top:.15rem; }
+
+/* ---------- table ---------- */
+.gtable{ width:100%; border-collapse:collapse; font-size:.88rem; }
+.gtable th{ text-align:left; font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); padding:.6rem .7rem; border-bottom:2px solid var(--portal-line); }
+.gtable td{ padding:.75rem .7rem; border-bottom:1px solid var(--portal-line); vertical-align:middle; }
+.gtable tr:hover td{ background:#f8fafc; }
+
+/* ---------- badges ---------- */
+.badge{ display:inline-flex; align-items:center; gap:.35rem; padding:.25rem .65rem; border-radius:999px; font-size:.74rem; font-weight:700; }
+.badge.green{ background:#dcfce7; color:#166534; }
+.badge.amber{ background:#fef3c7; color:#92400e; }
+.badge.red{ background:#fee2e2; color:#991b1b; }
+.badge.blue{ background:#dbeafe; color:#1e40af; }
+.badge.purple{ background:#ede9fe; color:#5b21b6; }
+.badge.slate{ background:#e2e8f0; color:#334155; }
+
+/* ---------- progress bar ---------- */
+.pbar{ width:100%; height:10px; background:#e2e8f0; border-radius:999px; overflow:hidden; }
+.pbar__fill{ height:100%; border-radius:999px; background:var(--portal-accent); animation:growBar 1s cubic-bezier(.22,1,.36,1) both; }
+
+/* ---------- kanban (admissions CRM) ---------- */
+.kanban{ display:grid; grid-template-columns:repeat(6,minmax(190px,1fr)); gap:.9rem; overflow-x:auto; padding-bottom:.4rem; }
+.kanban__col{ background:#f8fafc; border:1px solid var(--portal-line); border-radius:var(--radius); padding:.8rem; min-height:120px; }
+.kanban__col-head{ font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-bottom:.7rem; display:flex; justify-content:space-between; }
+.lead-card{
+  background:#fff; border:1px solid var(--portal-line); border-radius:10px; padding:.65rem .7rem; margin-bottom:.6rem;
+  font-size:.8rem; box-shadow:var(--shadow-sm); cursor:pointer; transition:transform .2s ease, box-shadow .2s ease;
+}
+.lead-card:hover{ transform:translateY(-3px) scale(1.01); box-shadow:var(--shadow-md); }
+.lead-card__name{ font-weight:700; margin-bottom:.15rem; }
+.lead-card__meta{ color:var(--muted); font-size:.72rem; }
+
+/* ---------- notice list ---------- */
+.notice-item{ padding:.9rem 0; border-bottom:1px solid var(--portal-line); }
+.notice-item:last-child{ border-bottom:none; }
+.notice-item__title{ font-weight:700; font-size:.92rem; }
+.notice-item__meta{ font-size:.72rem; color:var(--muted); margin-top:.15rem; }
+.notice-item__body{ font-size:.85rem; margin-top:.4rem; color:#334155; }
+
+/* ---------- tag/pill nav for sub tabs ---------- */
+.pill-tabs{ display:flex; gap:.5rem; flex-wrap:wrap; margin-bottom:1.2rem; }
+.pill-tabs button{
+  border:1.5px solid var(--portal-line); background:#fff; padding:.5rem 1rem; border-radius:999px;
+  font-size:.8rem; font-weight:700; color:var(--muted); transition:all .2s ease;
+}
+.pill-tabs button.active{ background:var(--portal-accent); color:var(--portal-accent-ink); border-color:var(--portal-accent); }
+
+/* ---------- empty state ---------- */
+.empty-state{ text-align:center; padding:2.4rem 1rem; color:var(--muted); }
+.empty-state__icon{ font-size:2rem; margin-bottom:.6rem; }
+
+@media (max-width:980px){
+  .sidebar{ position:fixed; left:-280px; z-index:60; transition:left .25s ease; box-shadow:var(--shadow-lg); }
+  .sidebar.open{ left:0; }
+  .content{ padding:1.2rem; }
+  .kanban{ grid-template-columns:repeat(6,180px); }
+}
+@media (max-width:560px){
+  .topbar{ padding:.7rem 1rem; }
+  .topbar__userinfo{ display:none; }
+}
